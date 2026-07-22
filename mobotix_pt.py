@@ -125,8 +125,11 @@ class MobotixPT:
         logging.info("Sending Pelco-D frame %s to %s", code, self.ip)
 
         try:
+            # stdout/stderr=PIPE + universal_newlines instead of capture_output=
+            # / text= (those are Python 3.7+; W06C runs 3.6).
             result = subprocess.run(
-                cmd, capture_output=True, timeout=DEFAULT_MOVEMENT_TIMEOUT, text=True
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                timeout=DEFAULT_MOVEMENT_TIMEOUT, universal_newlines=True,
             )
             out = (result.stdout or "").strip()
             if out != 'OK':

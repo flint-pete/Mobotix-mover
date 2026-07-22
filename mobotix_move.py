@@ -86,7 +86,10 @@ def main():
                         help="Print the Pelco-D frame(s) instead of sending them.")
     common.add_argument("--debug", action="store_true", help="Verbose logging")
 
-    sub = p.add_subparsers(dest="cmd", required=True)
+    # required=True isn't accepted by add_subparsers on Python <3.7 (W06C runs
+    # 3.6); set it as an attribute instead, which works on all versions.
+    sub = p.add_subparsers(dest="cmd")
+    sub.required = True
 
     sp = sub.add_parser("preset", parents=[common], help="Move to a preset (1..32)")
     sp.add_argument("id", type=int, help="Preset ID 1..32")
